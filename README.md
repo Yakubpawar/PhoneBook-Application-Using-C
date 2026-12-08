@@ -1,69 +1,65 @@
-# PhoneBook-Application-Using-C
-A menu-driven Phone Book Application developed using C programming, Singly Linked List, Dynamic Memory Allocation and File Handling.
+#  Phone Book Application Using C
 
-##  1. About the Project
+A modular contact management application developed using **C Programming**, implementing a **Singly Linked List**, dynamic memory allocation, pointers, structures, and file handling.
 
-The Phone Book Application allows users to create and manage personal contact information through a command-line interface.
+The application supports creating, displaying, searching, editing, deleting, and saving contact records through a menu-driven command-line interface.
 
-Each contact can contain:
+## 1. Project Overview
 
+The Phone Book Application is a C programming project designed to demonstrate practical implementation of data structures and modular programming.
+
+Each contact record supports:
 - Contact name
-- One or more mobile numbers
-- One or more email addresses
+- Multiple mobile numbers
+- Multiple email addresses
 - Residential address
 
-The application supports creating, displaying, searching, editing, deleting, and saving contacts.
+The application manages contact records dynamically using a Singly Linked List and provides file operations for storing contact information.
 
-##  2. Project Objectives
+## 2. Objectives
 
-- Understand how to develop a modular C application.
-- Learn how to use structures and pointers.
-- Implement a Singly Linked List.
-- Understand dynamic memory allocation.
-- Perform contact management operations.
-- Learn file handling in C.
-- Compile multiple C files using GCC and Makefile.
+- Implement a contact management system using C.
+- Apply Singly Linked List operations.
+- Manage memory dynamically.
+- Implement modular programming using multiple source files.
+- Perform contact creation, searching, modification, and deletion.
+- Implement file handling for contact storage.
+- Automate compilation using Makefile.
 
-##  3. Features
+## 3. Technologies Used
 
-| Feature | Description |
+| Component | Technology |
 |---|---|
-| Create Contact | Add new contact information |
-| Display Contacts | Display all available contacts |
-| Search Contact | Find a contact using its name |
-| Edit Contact | Update existing contact information |
-| Delete Contact | Remove a contact |
-| Save Contacts | Store contact information in a file |
-| Quit | Save and exit the application |
+| Programming Language | C |
+| Compiler | GCC |
+| Operating System | Ubuntu Linux |
+| Data Structure | Singly Linked List |
+| Memory Management | Dynamic Memory Allocation |
+| Build Tool | Makefile |
+| Data Storage | File Handling |
 
-##  4. Requirements
+## 4. Project Architecture
 
-Before running this project, install the following:
-
-- Ubuntu Linux or another Linux distribution
-- GCC compiler
-- Make utility
-- Git
-- Basic knowledge of C programming
-
-### Install the required tools on Ubuntu
-
-Open the terminal and execute:
-
-```bash
-sudo apt update
-sudo apt install gcc make git
+```text
+                  MAIN APPLICATION
+                         |
+                         |
+                    MENU MODULE
+                         |
+       +-----------------+-----------------+
+       |         |       |       |         |
+     CREATE    PRINT   FIND   DELETE     EDIT
+       |         |       |       |         |
+       +---------+-------+-------+---------+
+                         |
+                   LINKED LIST
+                         |
+                    FILE MODULE
+                         |
+                   CONTACT STORAGE
 ```
 
-Check the installations:
-
-```bash
-gcc --version
-make --version
-git --version
-```
-
-## 📂 5. Project File Structure
+## 5. Project File Structure
 
 ```text
 PhoneBook-Application-Using-C/
@@ -79,100 +75,53 @@ PhoneBook-Application-Using-C/
 ├── file.c
 ├── Makefile
 ├── README.md
-└── .gitignore
+├── .gitignore
+└── images/
+    └── phonebook_complete_project_output.png
 ```
 
-### Source File Description
+### Module Description
 
-| File | Purpose |
+| File | Responsibility |
 |---|---|
-| `mainphonebook.c` | Application entry point |
-| `phonebook.h` | Header file containing declarations and shared definitions |
-| `menuphonebook.c` | Displays and handles the menu |
-| `ceratephonebook.c` | Creates new contacts |
-| `print.c` | Displays all contacts |
-| `find.c` | Searches for contacts |
-| `delete.c` | Deletes contacts |
-| `edit.c` | Modifies contact information |
-| `file.c` | Handles contact file operations |
-| `Makefile` | Automates compilation |
+| `mainphonebook.c` | Main application entry point |
+| `phonebook.h` | Shared declarations and definitions |
+| `menuphonebook.c` | Menu handling |
+| `ceratephonebook.c` | Contact creation |
+| `print.c` | Display all contacts |
+| `find.c` | Search contacts |
+| `delete.c` | Delete contacts |
+| `edit.c` | Edit contact information |
+| `file.c` | File handling |
+| `Makefile` | Compilation automation |
 
-## 🧠 6. Concepts Used
-
-### Structures
-
-Structures group related contact information, such as name, phone numbers, email addresses, and address.
-
-### Pointers
-
-Pointers are used to access and manage dynamically allocated contact nodes.
-
-### Dynamic Memory Allocation
-
-Memory is allocated when new contacts are created and released when contacts are deleted.
+## 6. Data Structure
 
 ### Singly Linked List
 
-The application stores contacts as linked nodes. Each node points to the next contact.
+The application uses a Singly Linked List to maintain contact records dynamically.
 
-### File Handling
+Each node contains contact information and a pointer to the next node.
 
-File operations are used to save contact information for later use.
-
-## ⚙️ 7. How to Download the Project
-
-### Step 1: Clone the Repository
-
-Open your terminal:
-
-```bash
-git clone https://github.com/Yakubpawar/PhoneBook-Application-Using-C.git
+```text
+ HEAD
+  |
+  v
++----------+     +----------+     +----------+
+| Contact1 | --> | Contact2 | --> | Contact3 |
++----------+     +----------+     +----------+
+                                      |
+                                      v
+                                     NULL
 ```
 
-### Step 2: Open the Project Directory
+**Advantages:**
+- Dynamic contact management.
+- Flexible insertion and deletion.
+- No fixed-size contact array requirement.
+- Sequential traversal of contact records.
 
-```bash
-cd PhoneBook-Application-Using-C
-```
-
-### Step 3: Check the Project Files
-
-```bash
-ls
-```
-
-## 🔨 8. How to Compile the Project
-
-### Method 1: Using Makefile (Recommended)
-
-```bash
-make -f Makefile
-```
-
-This command executes the compilation instructions defined in the Makefile.
-
-### Method 2: Using GCC Directly
-
-```bash
-gcc -Wall -Wextra -g mainphonebook.c menuphonebook.c ceratephonebook.c print.c find.c delete.c edit.c file.c -o phonebook
-```
-
-### GCC Options
-
-- `-Wall`: Enables common compiler warnings.
-- `-Wextra`: Enables additional compiler warnings.
-- `-g`: Includes debugging information.
-- `-o phonebook`: Names the generated executable `phonebook`.
-
-## ▶️ 9. How to Run the Application
-
-After successful compilation, execute:
-
-```bash
-./phonebook
-```
-
-The application displays the following menu:
+## 7. Application Menu
 
 ```text
 ************************************MENU*************************************
@@ -189,59 +138,21 @@ q/Q: Quit from app
 Enter your choice:
 ```
 
-## 📋 10. How to Use the Application
+## 8. Contact Record Display
 
-### Option 1: Create a Contact (C / c)
-
-Enter `c` to create a new contact.
-
-The application asks for:
-
-1. Contact name
-2. First mobile number
-3. Additional mobile numbers, if required
-4. Email address
-5. Additional email addresses, if required
-6. Residential address
-
-Example:
+The print operation traverses the linked list and displays the available contact information.
 
 ```text
-Enter your choice: c
-
-Enter contact name: YAKUB
-Enter number-1: 7702275149
-
-Do you want to add another number to the same name (Y/N): N
-
-Do you want to add email (Y/N): Y
-Enter email-1: yakub@example.com
-
-Do you want to add another email (Y/N): N
-
-Do you want to add address (Y/N): Y
-Enter address: Warangal
-
-Contact created successfully.
-```
-
-### Option 2: Display All Contacts (P / p)
-
-Enter `p` to display all contacts stored in the application.
-
-```text
-Enter your choice: p
-
 ================ ALL CONTACTS ================
 
 Contact 1
 Name    : YAKUB
 Numbers :
   1. 7702275149
+  2. 9876543210
 Emails  :
   1. yakub@example.com
 Address : Warangal
-
 ---------------------------------------------
 
 Contact 2
@@ -251,25 +162,89 @@ Numbers :
 Emails  :
   1. ksandeep@example.com
 Address : Medak
-
 ---------------------------------------------
+
+Contact 3
+Name    : RAHUL
+Numbers :
+  1. 9123456780
+Emails  :
+  1. rahul@example.com
+Address : Hyderabad
+---------------------------------------------
+
+Contact 4
+Name    : PRIYA
+Numbers :
+  1. 9988776655
+Emails  :
+  1. priya@example.com
+Address : Karimnagar
+---------------------------------------------
+
+Contact 5
+Name    : MOHAN
+Numbers :
+  1. 8374591439
+Emails  :
+  1. mohan@example.com
+Address : Warangal
+---------------------------------------------
+
+================================================
 ```
 
-### Option 3: Delete Contact (D / d)
+## 9. Menu Operations and Execution Output
 
-Enter `d` to delete a contact.
+### 9.1 Create Contact (C / c)
+
+Creates a new contact record containing name, mobile numbers, email addresses, and residential address.
+
+**Sample Output:**
+
+```text
+Enter your choice: c
+
+Enter contact name: YAKUB
+Enter number-1: 7702275149
+
+Do you want to add another number to the same name (Y/N): N
+Do you want to add email (Y/N): Y
+Enter email-1: yakub@example.com
+Do you want to add another email (Y/N): N
+Do you want to add address (Y/N): Y
+Enter address: Warangal
+
+Contact created successfully.
+```
+
+### 9.2 Print All Contacts (P / p)
+
+Traverses the linked list and displays all available contact records.
+
+**Operation:** Reads each node from the head pointer until the end of the list.
+
+**Output:** Refer to Section 8 — Contact Record Display.
+
+### 9.3 Delete Contact (D / d)
+
+Searches for the specified contact and removes the matching node from the linked list.
+
+**Sample Output:**
 
 ```text
 Enter your choice: d
 
-Enter contact name to delete: K SANDEEP
+Enter contact name to delete: MOHAN
 
 Contact deleted successfully.
 ```
 
-### Option 4: Find Contact (F / f)
+### 9.4 Find Contact (F / f)
 
-Enter `f` to search for a contact.
+Searches the linked list using the entered contact name.
+
+**Sample Output:**
 
 ```text
 Enter your choice: f
@@ -281,20 +256,19 @@ Contact found.
 Name    : YAKUB
 Numbers :
   1. 7702275149
+  2. 9876543210
 Emails  :
   1. yakub@example.com
 Address : Warangal
 ```
 
-### Option 5: Edit Contact (E / e)
+### 9.5 Edit Contact (E / e)
 
-Enter `e` to modify an existing contact.
+Allows modification of existing contact information.
+
+**Editing Menu:**
 
 ```text
-Enter your choice: e
-
-Enter contact name to edit: YAKUB
-
 Contact found.
 
 1. Edit name
@@ -306,11 +280,26 @@ Contact found.
 Enter choice:
 ```
 
-Select the required option and enter the updated information.
+**Sample Output:**
 
-### Option 6: Save Contacts (S / s)
+```text
+Enter your choice: e
 
-Enter `s` to save the available contact information.
+Enter contact name to edit: YAKUB
+
+Contact found.
+
+Enter choice: 1
+Enter new name: ANGOTHU YAKUB
+
+Contact updated successfully.
+```
+
+### 9.6 Save Contacts (S / s)
+
+Writes the available contact information into the configured file.
+
+**Sample Output:**
 
 ```text
 Enter your choice: s
@@ -318,9 +307,11 @@ Enter your choice: s
 All contacts saved successfully.
 ```
 
-### Option 7: Quit Application (Q / q)
+### 9.7 Quit Application (Q / q)
 
-Enter `q` to exit the application.
+Saves the contacts automatically and exits the application, as demonstrated by the program output.
+
+**Sample Output:**
 
 ```text
 Enter your choice: q
@@ -329,84 +320,86 @@ All contacts saved successfully.
 Thank you. Exiting Phone Book...
 ```
 
-## 🧪 11. Try This Practice Exercise
+## 10. Complete Project Execution Output
 
-After running the application, try these operations:
+The following image illustrates the complete Phone Book Application execution sequence, including contact display, deletion, searching, editing, saving, and application termination.
 
-1. Create five different contacts.
-2. Display all five contacts.
-3. Search for one contact.
-4. Edit one contact's name.
-5. Delete another contact.
-6. Save the contacts.
-7. Exit the application.
+![Phone Book Application Complete Execution Output](images/phonebook_complete_project_output.png)
 
-This exercise helps beginners understand how linked lists and contact management operations work.
+### Operations Demonstrated
 
-## 🧹 12. Clean the Generated Files
+- **P:** Display all contacts.
+- **D:** Delete a contact.
+- **F:** Search for a contact.
+- **E:** Edit contact information.
+- **S:** Save contact records.
+- **Q:** Save and exit the application.
 
-To remove the generated executable and other build files configured in the Makefile, run:
+*Note: The image is an illustrative terminal output using sample contact records, not a screenshot captured from the actual application.*
+
+## 11. Compilation and Build
+
+### GCC Compilation Command
+
+```bash
+gcc -Wall -Wextra -g mainphonebook.c menuphonebook.c ceratephonebook.c print.c find.c delete.c edit.c file.c -o phonebook
+```
+
+### GCC Options
+
+| Option | Description |
+|---|---|
+| `-Wall` | Enables common compiler warnings |
+| `-Wextra` | Enables additional compiler warnings |
+| `-g` | Generates debugging information |
+| `-o phonebook` | Creates the executable |
+
+### Makefile Compilation
+
+```bash
+make -f Makefile
+```
+
+### Run Application
+
+```bash
+./phonebook
+```
+
+### Clean Generated Files
 
 ```bash
 make clean
 ```
 
-## 🐛 13. Common Problems and Solutions
+## 12. Testing and Results
 
-| Problem | Possible Solution |
+The following operations were demonstrated during terminal execution.
+
+| Test Case | Operation | Result |
+|---|---|---|
+| TC01 | Create contact | Successful |
+| TC02 | Create multiple contacts | Successful |
+| TC03 | Display all contacts | Successful |
+| TC04 | Search existing contact | Successful |
+| TC05 | Edit contact name | Successful |
+| TC06 | Delete existing contact | Successful |
+| TC07 | Save contact information | Successful |
+| TC08 | Quit application | Successful |
+
+**Observation:** Search behavior was case-sensitive during the demonstrated execution. Restart-based contact restoration should be verified separately.
+
+## 13. Complexity Analysis
+
+For \(n\) contact records:
+
+| Operation | Typical Time Complexity |
 |---|---|
-| `gcc: command not found` | Install GCC using `sudo apt install gcc` |
-| `make: command not found` | Install Make using `sudo apt install make` |
-| `No such file or directory` | Check the project directory and filenames |
-| Compilation errors | Check source files and header declarations |
-| `./phonebook: No such file` | Compile the project before running it |
+| Display all contacts | \(O(n)\) |
+| Search contact | \(O(n)\) |
+| Delete contact | \(O(n)\) |
+| Edit contact | \(O(n)\) |
+| Insert at head | \(O(1)\) |
+| Insert at tail | \(O(n)\), without a tail pointer |
 
-## 📚 14. Learning Outcomes
-
-By completing this project, beginners can understand:
-
-- Modular programming in C.
-- Structures and pointers.
-- Singly Linked List implementation.
-- Dynamic memory allocation.
-- CRUD operations.
-- File handling.
-- GCC compilation.
-- Makefile usage.
-- Linux terminal commands.
-
-## 🔮 15. Future Enhancements
-
-- Case-insensitive contact searching.
-- Contact sorting.
-- Contact grouping.
-- Better input validation.
-- Contact import and export.
-- Graphical user interface.
-- Improved contact backup and recovery.
-
-## 👨‍💻 16. Author
-
-**ANGOTHU YAKUB PAWAR**
-
-- GitHub: https://github.com/Yakubpawar
-- Project: Phone Book Application Using C
-- Language: C
-- Data Structure: Singly Linked List
-- Compiler: GCC
-- Platform: Ubuntu Linux
-
-## ⭐ 17. Support the Project
-
-If you find this project useful for learning C programming and data structures:
-
-- Star the repository.
-- Fork the repository.
-- Try the project on your system.
-- Share suggestions and improvements.
-
-**Repository:** https://github.com/Yakubpawar/PhoneBook-Application-Using-C
-
-## 📜 18. License
-
-This project is shared for educational and learning purposes. Add an open-source license file if you want to permit reuse and redistribution under specific terms.
+Actual complexity depends on the linked-list insertion
