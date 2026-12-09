@@ -1,4 +1,4 @@
-#  Phone Book Application Using C
+# Phone Book Application Using C
 
 A modular contact management application developed using **C Programming**, implementing a **Singly Linked List**, dynamic memory allocation, pointers, structures, and file handling.
 
@@ -41,22 +41,21 @@ The application manages contact records dynamically using a Singly Linked List a
 ## 4. Project Architecture
 
 ```text
-                  MAIN APPLICATION
-                         |
-                         |
-                    MENU MODULE
-                         |
-       +-----------------+-----------------+
-       |         |       |       |         |
-     CREATE    PRINT   FIND   DELETE     EDIT
-       |         |       |       |         |
-       +---------+-------+-------+---------+
-                         |
-                   LINKED LIST
-                         |
-                    FILE MODULE
-                         |
-                   CONTACT STORAGE
+                 MAIN APPLICATION
+                        |
+                   MENU MODULE
+                        |
+      +-----------------+-----------------+
+      |         |       |       |         |
+    CREATE    PRINT   FIND   DELETE     EDIT
+      |         |       |       |         |
+      +---------+-------+-------+---------+
+                        |
+                  LINKED LIST
+                        |
+                   FILE MODULE
+                        |
+                 CONTACT STORAGE
 ```
 
 ## 5. Project File Structure
@@ -124,7 +123,7 @@ Each node contains contact information and a pointer to the next node.
 ## 7. Application Menu
 
 ```text
-************************************MENU*************************************
+********************MENU********************
 
 c/C: Create a new contact
 p/P: Print all contacts
@@ -402,4 +401,56 @@ For \(n\) contact records:
 | Insert at head | \(O(1)\) |
 | Insert at tail | \(O(n)\), without a tail pointer |
 
-Actual complexity depends on the linked-list insertion
+Actual complexity depends on the linked-list insertion position and the implementation of each operation.
+
+## 14. Key C Programming Concepts
+
+This project demonstrates the following C programming concepts:
+
+- **Structures:** Store contact details in a structured format.
+- **Pointers:** Maintain and access linked-list nodes.
+- **Singly Linked List:** Dynamically organize contact records.
+- **Dynamic Memory Allocation:** Allocate and release memory for contacts.
+- **Functions:** Divide the application into independent modules.
+- **File Handling:** Save and retrieve contact information.
+- **Conditional Statements:** Handle menu choices and user operations.
+- **Loops:** Traverse contacts and process repeated operations.
+- **Makefile:** Automate project compilation.
+
+## 15. Advantages
+
+- Simple menu-driven interface.
+- Supports multiple contact details.
+- Uses dynamic memory allocation.
+- Demonstrates modular C programming.
+- Uses a linked list for flexible contact management.
+- Supports file-based contact storage.
+- Can be compiled and executed in Ubuntu Linux.
+
+## 16. Future Enhancements
+
+The application can be extended with the following features:
+
+- Add duplicate contact detection.
+- Implement case-insensitive searching.
+- Add sorting contacts alphabetically.
+- Add input validation for mobile numbers and email addresses.
+- Implement backup and restore functionality.
+- Add a graphical user interface.
+- Improve contact storage and retrieval.
+
+## 17. License
+
+This project is shared for educational and learning purposes. Add an appropriate open-source license if you want to specify the terms under which others may use, modify, or distribute the code.
+
+## 18. Author
+
+**ANGOTHU YAKUB PAWAR**
+
+- **Project:** Phone Book Application Using C
+- **Programming Language:** C
+- **Compiler:** GCC
+- **Operating System:** Ubuntu Linux
+- **Data Structure:** Singly Linked List
+- **Concepts Used:** Pointers, Structures, Dynamic Memory Allocation, and File Handling
+- **Project Type:** Menu-Driven Command-Line Application
