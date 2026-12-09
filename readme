@@ -1,0 +1,88 @@
+PHONE BOOK APP
+==============
+
+Objective
+---------
+Phone Book App implemented using a Singly Linked List.
+
+Features
+--------
+c/C : Create a new contact
+p/P : Print all contacts
+d/D : Delete contact
+f/F : Find contact
+e/E : Edit a contact
+s/S : Save contacts into file
+q/Q : Quit
+
+A contact can contain:
+- Name
+- Multiple phone numbers
+- Multiple email IDs
+- Address
+
+Project requirements covered
+----------------------------
+1. Singly Linked List is used.
+2. One Contact structure stores contact information.
+3. Duplicate contact names are not allowed.
+4. Separate source file is used for each major task.
+5. File handling is used to save and load contacts.
+6. Previous contacts are loaded when the application is launched.
+7. Makefile is provided.
+8. User-defined functions are used.
+
+Files
+-----
+main.c       : Main program and menu selection
+phonebook.h  : Structure, typedef and function declarations
+menu.c       : Menu display
+create.c     : Create contact and add details
+print.c      : Print all contacts
+find.c       : Find contact by name
+delete.c     : Delete contact by name
+edit.c       : Edit contact details
+file.c       : Save/load/synchronize data and free memory
+Makefile     : Build project
+readme.txt   : Project documentation
+
+Compilation
+-----------
+Open terminal inside the project folder.
+
+Run:
+    make
+
+Run the application:
+    ./phonebook
+
+Clean:
+    make clean
+
+File Storage
+------------
+The application stores contacts in:
+    contacts.dat
+
+When the application starts, contacts.dat is loaded automatically.
+When S/s or Q/q is selected, contacts are saved.
+
+Example
+-------
+$ make
+$ ./phonebook
+
+------------------MENU---------------------------
+c/C: Create a new contact
+p/P: Print all contacts
+d/D: Delete contact
+f/F: Find contact
+e/E: Edit a contact
+s/S: To save the contacts in the file
+q/Q: Quit from app
+-------------------------------------------------
+
+Important
+---------
+Do not manually edit contacts.dat.
+Use the Phone Book application to manage the contacts.
